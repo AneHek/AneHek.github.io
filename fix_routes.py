@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""把 Game/ 与 Wiki/ 下 index.html 的本地资源引用改为站点根目录绝对路径。
+"""把 Game/ 与 Wiki/ 下子项目的资源引用改为基于站点根目录的绝对路径。
 
 GitHub Pages 下子目录页面需要以项目根目录为基准引用资源，
 例如 Game/IdleGame/assets/app.js，而不是相对当前页面的 ./assets/app.js。
+脚本同时修正构建产物里硬编码的 /IdleGame、/RogueZombie 等旧 base，
+避免路由跳到 /IdleGame#/battle 这类错误地址。
 脚本会在缺失时补上 <base href="/">，使根目录基准路径生效。
 
 用法：
@@ -118,6 +120,55 @@ def iter_html_files(root: Path) -> list[Path]:
     return found
 
 
+def process_js_tree(subdir: Path, root: Path, dry_run: bool) -> tuple[int, int, int]:
+    """修正子项目 JS 中硬编码的旧 base，返回 (修复数, 警告数, 修改文件数)。"""
+    try:
+        root_prefix = subdir.relative_to(root).as_posix()
+    except ValueError:
+        return 0, 1, 0
+
+    old_base = "/" + subdir.name
+    new_base = "/" + root_prefix
+    old_pattern = re.compile(
+        r'(?P<quote>["\'`])' + re.escape(old_base) + r'(?=/|(?P=quote))'
+    )
+
+    fixes = 0
+    warnings = 0
+    changed_files = 0
+    for js_path in sorted(subdir.rglob("*.js")):
+        try:
+            with js_path.open("r", encoding="utf-8", newline="") as handle:
+                original = handle.read()
+        except (OSError, UnicodeDecodeError) as exc:
+            display_path = js_path.relative_to(root).as_posix()
+            print(f"  [ERROR] 读取失败: {display_path} ({exc})")
+            warnings += 1
+            continue
+
+        updated, count = old_pattern.subn(
+            lambda match: match.group("quote") + new_base, original
+        )
+        if not count:
+            continue
+
+        fixes += count
+        display_path = js_path.relative_to(root).as_posix()
+        print(f"[SCAN] {display_path}")
+        print(f"  [OK]   {old_base} -> {new_base} ({count} 处)")
+        if updated != original and not dry_run:
+            try:
+                with js_path.open("w", encoding="utf-8", newline="") as handle:
+                    handle.write(updated)
+            except OSError as exc:
+                print(f"  [ERROR] 写入失败: {exc}")
+                warnings += 1
+                continue
+        changed_files += 1
+
+    return fixes, warnings, changed_files
+
+
 def process_file(html_path: Path, root: Path, dry_run: bool) -> tuple[int, int, bool]:
     """处理单个 HTML，返回 (修复数, 警告数, 是否有修改)。"""
     try:
@@ -183,7 +234,7 @@ def process_file(html_path: Path, root: Path, dry_run: bool) -> tuple[int, int, 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="把子项目 HTML 的本地资源引用改为基于站点根目录的绝对路径"
+        description="把子项目 HTML 和 JS 的本地引用改为基于站点根目录的绝对路径"
     )
     parser.add_argument("--dry-run", action="store_true", help="仅预览修改，不写入文件")
     parser.add_argument(
@@ -214,6 +265,18 @@ def main(argv: list[str] | None = None) -> int:
         total_warnings += warnings
         if changed:
             total_changed += 1
+
+    seen_subdirs: set[Path] = set()
+    for html_path in html_files:
+        subdir = html_path.parent
+        resolved = subdir.resolve()
+        if resolved in seen_subdirs:
+            continue
+        seen_subdirs.add(resolved)
+        fixes, warnings, changed = process_js_tree(subdir, root, args.dry_run)
+        total_fixes += fixes
+        total_warnings += warnings
+        total_changed += changed
 
     suffix = "（预览模式，未写入）" if args.dry_run else ""
     print(
