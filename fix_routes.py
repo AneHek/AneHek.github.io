@@ -4,7 +4,7 @@
 GitHub Pages 下子目录页面需要以项目根目录为基准引用资源，
 例如 Game/IdleGame/assets/app.js，而不是相对当前页面的 ./assets/app.js。
 脚本同时修正构建产物里硬编码的 /IdleGame、/RogueZombie 等旧 base，
-避免路由跳到 /IdleGame#/battle 这类错误地址。
+以及 webpack publicPath="/"，避免路由或图片链接指向站点根目录下的错误位置。
 脚本会在缺失时补上 <base href="/">，使根目录基准路径生效。
 
 用法：
@@ -132,6 +132,9 @@ def process_js_tree(subdir: Path, root: Path, dry_run: bool) -> tuple[int, int, 
     old_pattern = re.compile(
         r'(?P<quote>["\'`])' + re.escape(old_base) + r'(?=/|(?P=quote))'
     )
+    public_path_pattern = re.compile(
+        r'(?P<var>\b[A-Za-z_$][\w$]*)\.p=(?P<quote>["\'])/(?P=quote)'
+    )
 
     fixes = 0
     warnings = 0
@@ -146,16 +149,31 @@ def process_js_tree(subdir: Path, root: Path, dry_run: bool) -> tuple[int, int, 
             warnings += 1
             continue
 
-        updated, count = old_pattern.subn(
+        updated, old_count = old_pattern.subn(
             lambda match: match.group("quote") + new_base, original
         )
+        updated, public_count = public_path_pattern.subn(
+            lambda match: (
+                match.group("var")
+                + ".p="
+                + match.group("quote")
+                + new_base
+                + "/"
+                + match.group("quote")
+            ),
+            updated,
+        )
+        count = old_count + public_count
         if not count:
             continue
 
         fixes += count
         display_path = js_path.relative_to(root).as_posix()
         print(f"[SCAN] {display_path}")
-        print(f"  [OK]   {old_base} -> {new_base} ({count} 处)")
+        if old_count:
+            print(f"  [OK]   {old_base} -> {new_base} ({old_count} 处)")
+        if public_count:
+            print(f"  [OK]   publicPath / -> {new_base}/ ({public_count} 处)")
         if updated != original and not dry_run:
             try:
                 with js_path.open("w", encoding="utf-8", newline="") as handle:
