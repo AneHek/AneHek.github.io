@@ -1,0 +1,52 @@
+{
+  "ui": {
+    "siteTitle": "AneHek · Showcase",
+    "switchLanguage": "Switch language",
+    "noScreenshot": "No screenshot",
+    "welcome": "WELCOME",
+    "subtitle": "A small showcase of games and archives",
+    "gamesTitle": "Games",
+    "gamesDesc": "Playable little games",
+    "gamesAria": "Open the games collection",
+    "wikiTitle": "Archives",
+    "wikiDesc": "Game wikis and a celebrity collection",
+    "wikiAria": "Open the archives collection",
+    "back": "Back to home",
+    "countUnit": "projects",
+    "openPage": "Open page",
+    "openProject": "Open project",
+    "loading": "Loading…",
+    "loadFailed": "Load failed",
+    "emptyTitle": "Nothing here yet",
+    "emptyDesc": "No items are configured in this section yet.",
+    "errorTitle": "Failed to load config",
+    "errorDesc": "Unable to read the config. Please serve the site over HTTP and make sure en.json exists.",
+    "retry": "Retry",
+    "footer": "Static showcase · Built with vanilla HTML / CSS / JavaScript"
+  },
+  "games": [
+    {
+      "title": "Idle Skill Heroes",
+      "description": "An idle skill-growth game where your heroes get stronger while you're away.",
+      "screenshot": "",
+      "pageUrl": "Game/IdleGame/index.html",
+      "repoUrl": ""
+    },
+    {
+      "title": "RogueZombie MVP",
+      "description": "A zombie-themed roguelike with random dungeons and survival challenges.",
+      "screenshot": "",
+      "pageUrl": "Game/RogueZombie/index.html",
+      "repoUrl": ""
+    }
+  ],
+  "wiki": [
+    {
+      "title": "dd2 Wiki",
+      "description": "Reference material and illustrated guides for dd2.",
+      "screenshot": "",
+      "pageUrl": "Wiki/dd2/index.html",
+      "repoUrl": ""
+    }
+  ]
+}

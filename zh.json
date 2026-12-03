@@ -1,0 +1,52 @@
+{
+  "ui": {
+    "siteTitle": "AneHek · 作品展示",
+    "switchLanguage": "切换语言",
+    "noScreenshot": "暂无截图",
+    "welcome": "WELCOME",
+    "subtitle": "游戏作品与档案库的展示小站",
+    "gamesTitle": "游戏",
+    "gamesDesc": "可玩的小游戏作品",
+    "gamesAria": "进入游戏展示页",
+    "wikiTitle": "档案库",
+    "wikiDesc": "游戏wiki与明星收藏馆",
+    "wikiAria": "进入档案库展示页",
+    "back": "返回主页",
+    "countUnit": "个项目",
+    "openPage": "打开网页",
+    "openProject": "打开项目",
+    "loading": "加载中…",
+    "loadFailed": "加载失败",
+    "emptyTitle": "暂无内容",
+    "emptyDesc": "当前配置中还没有项目条目。",
+    "errorTitle": "配置加载失败",
+    "errorDesc": "无法读取配置，请通过 HTTP 服务访问站点并确认 zh.json 存在。",
+    "retry": "重新加载",
+    "footer": "静态展示 · 原生 HTML / CSS / JavaScript 构建"
+  },
+  "games": [
+    {
+      "title": "Idle Skill Heroes",
+      "description": "放置类技能养成小游戏，挂机提升英雄能力。",
+      "screenshot": "",
+      "pageUrl": "Game/IdleGame/index.html",
+      "repoUrl": ""
+    },
+    {
+      "title": "RogueZombie MVP",
+      "description": "僵尸题材 Roguelike 小游戏，体验随机地牢与生存挑战。",
+      "screenshot": "",
+      "pageUrl": "Game/RogueZombie/index.html",
+      "repoUrl": ""
+    }
+  ],
+  "wiki": [
+    {
+      "title": "dd2 Wiki",
+      "description": "dd2 相关资料与图鉴文档。",
+      "screenshot": "Wiki/dd2/img/DD2Icon.bfcd16ac.png",
+      "pageUrl": "Wiki/dd2/index.html",
+      "repoUrl": ""
+    }
+  ]
+}

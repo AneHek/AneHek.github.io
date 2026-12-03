@@ -1,1 +1,139 @@
-<!DOCTYPE html><html lang="zh-cn" style="height: 100%;"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico"><title>dd2-wiki</title><link href="/css/app.48c027f8.css" rel="preload" as="style"><link href="/js/app.362c1906.js" rel="preload" as="script"><link href="/js/chunk-vendors.fef12066.js" rel="preload" as="script"><link href="/css/app.48c027f8.css" rel="stylesheet"></head><body style="height: 100%;"><noscript><strong>We're sorry but dd2-wiki doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div><script src="/js/chunk-vendors.fef12066.js"></script><script src="/js/app.362c1906.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AneHek 的游戏作品与档案库展示站点" />
+    <title>AneHek · 作品展示</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 20V12l7 5 7-5v8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="lang-switcher" id="langSwitcher">
+      <button
+        class="lang-toggle"
+        id="langToggle"
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="langMenu"
+        aria-label="Switch language"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a15 15 0 0 1 0 18" />
+          <path d="M12 3a15 15 0 0 0 0 18" />
+        </svg>
+        <span class="lang-current" id="langCurrent">中</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Language" hidden>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="zh" aria-checked="true">
+          <span class="lang-option-label">中文</span>
+          <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">
+          <span class="lang-option-label">English</span>
+          <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">
+          <span class="lang-option-label">한국어</span>
+          <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <section class="view home-page" id="view-home" data-view="home">
+      <main class="home-container">
+        <header class="home-header">
+          <span class="home-badge" data-i18n="ui.welcome">WELCOME</span>
+          <h1 class="home-title">AneHek</h1>
+          <p class="home-subtitle" data-i18n="ui.subtitle">游戏作品与档案库的展示小站</p>
+        </header>
+
+        <nav class="entry-grid" aria-label="站点分类">
+          <a class="entry-card" href="#zh/games" data-route="games" data-i18n-aria="ui.gamesAria" aria-label="进入游戏展示页">
+            <span class="entry-card-glow" aria-hidden="true"></span>
+            <span class="entry-card-body">
+              <span class="entry-card-title" data-i18n="ui.gamesTitle">游戏</span>
+              <span class="entry-card-desc" data-i18n="ui.gamesDesc">可玩的小游戏作品</span>
+            </span>
+            <span class="entry-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="12" x2="10" y2="12" />
+                <line x1="8" y1="10" x2="8" y2="14" />
+                <line x1="15" y1="12.5" x2="15.01" y2="12.5" />
+                <line x1="18" y1="10.5" x2="18.01" y2="10.5" />
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.012.15L2.07 17.65a3 3 0 0 0 .89 2.83 3 3 0 0 0 2.06.82h14.28a3 3 0 0 0 2.06-.82 3 3 0 0 0 .89-2.83l-.62-8.91A4 4 0 0 0 17.32 5Z" />
+              </svg>
+            </span>
+          </a>
+
+          <a class="entry-card" href="#zh/wiki" data-route="wiki" data-i18n-aria="ui.wikiAria" aria-label="进入档案库展示页">
+            <span class="entry-card-glow" aria-hidden="true"></span>
+            <span class="entry-card-body">
+              <span class="entry-card-title" data-i18n="ui.wikiTitle">档案库</span>
+              <span class="entry-card-desc" data-i18n="ui.wikiDesc">游戏wiki与明星收藏馆</span>
+            </span>
+            <span class="entry-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7v14" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+
+        <footer class="home-footer">
+          <p data-i18n="ui.footer">静态展示 · 原生 HTML / CSS / JavaScript 构建</p>
+        </footer>
+      </main>
+    </section>
+
+    <section class="view list-page" id="view-games" data-view="games" hidden>
+      <nav class="list-nav" aria-label="页面导航">
+        <div class="list-nav-inner">
+          <a class="back-link" href="#zh/home" data-route="home" data-i18n-aria="ui.back" aria-label="返回主页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+            <span data-i18n="ui.back">返回主页</span>
+          </a>
+          <h1 class="list-heading" data-i18n="ui.gamesTitle">游戏</h1>
+          <span class="list-count" id="gamesCount" aria-live="polite">— 个项目</span>
+        </div>
+      </nav>
+      <main class="list-main">
+        <div class="card-grid" id="gamesGrid" data-category="games" aria-busy="true"></div>
+      </main>
+    </section>
+
+    <section class="view list-page" id="view-wiki" data-view="wiki" hidden>
+      <nav class="list-nav" aria-label="页面导航">
+        <div class="list-nav-inner">
+          <a class="back-link" href="#zh/home" data-route="home" data-i18n-aria="ui.back" aria-label="返回主页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+            <span data-i18n="ui.back">返回主页</span>
+          </a>
+          <h1 class="list-heading" data-i18n="ui.wikiTitle">档案库</h1>
+          <span class="list-count" id="wikiCount" aria-live="polite">— 个项目</span>
+        </div>
+      </nav>
+      <main class="list-main">
+        <div class="card-grid" id="wikiGrid" data-category="wiki" aria-busy="true"></div>
+      </main>
+    </section>
+  </body>
+</html>
