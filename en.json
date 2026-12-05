@@ -29,14 +29,14 @@
       "title": "Idle Skill Heroes",
       "description": "An idle skill-growth game where your heroes get stronger while you're away.",
       "screenshot": "",
-      "pageUrl": "Game/IdleGame/index.html",
+      "pageUrl": "Game/IdleGame/#/battle",
       "repoUrl": ""
     },
     {
       "title": "RogueZombie MVP",
       "description": "A zombie-themed roguelike with random dungeons and survival challenges.",
       "screenshot": "",
-      "pageUrl": "Game/RogueZombie/index.html",
+      "pageUrl": "Game/RogueZombie",
       "repoUrl": ""
     }
   ],
@@ -45,8 +45,15 @@
       "title": "dd2 Wiki",
       "description": "Reference material and illustrated guides for dd2.",
       "screenshot": "",
-      "pageUrl": "Wiki/dd2/index.html",
+      "pageUrl": "Wiki/dd2/#/",
       "repoUrl": ""
+    },
+    {
+      "title": "Kim JiWon's Personal Light & Shadow Collection",
+      "description": "Photos, videos, and other content about Kim JiWon.",
+      "screenshot": "Wiki/stargallery_geewonii/review.png",
+      "pageUrl": "Wiki/stargallery_geewonii/index.html",
+      "repoUrl": "https://github.com/AneHek/stargallery"
     }
   ]
 }

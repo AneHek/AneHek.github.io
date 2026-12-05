@@ -29,14 +29,14 @@
       "title": "Idle Skill Heroes",
       "description": "放置类技能养成小游戏，挂机提升英雄能力。",
       "screenshot": "",
-      "pageUrl": "Game/IdleGame/index.html",
+      "pageUrl": "Game/IdleGame/#/battle",
       "repoUrl": ""
     },
     {
       "title": "RogueZombie MVP",
       "description": "僵尸题材 Roguelike 小游戏，体验随机地牢与生存挑战。",
       "screenshot": "",
-      "pageUrl": "Game/RogueZombie/index.html",
+      "pageUrl": "Game/RogueZombie",
       "repoUrl": ""
     }
   ],
@@ -45,8 +45,15 @@
       "title": "dd2 Wiki",
       "description": "dd2 相关资料与图鉴文档。",
       "screenshot": "Wiki/dd2/img/DD2Icon.bfcd16ac.png",
-      "pageUrl": "Wiki/dd2/index.html",
+      "pageUrl": "Wiki/dd2/#/",
       "repoUrl": ""
+    },
+    {
+      "title": "金智媛个人光影收藏馆",
+      "description": "金智媛相关的图片/视频等内容",
+      "screenshot": "Wiki/stargallery_geewonii/review.png",
+      "pageUrl": "Wiki/stargallery_geewonii/index.html",
+      "repoUrl": "https://github.com/AneHek/stargallery"
     }
   ]
 }

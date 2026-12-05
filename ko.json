@@ -29,14 +29,14 @@
       "title": "Idle Skill Heroes",
       "description": "방치하면 영웅의 스킬이 성장하는 idle 게임입니다.",
       "screenshot": "",
-      "pageUrl": "Game/IdleGame/index.html",
+      "pageUrl": "Game/IdleGame/#/battle",
       "repoUrl": ""
     },
     {
       "title": "RogueZombie MVP",
       "description": "무작위 던전과 생존 도전을 즐길 수 있는 좀비 테마 로그라이크 게임입니다.",
       "screenshot": "",
-      "pageUrl": "Game/RogueZombie/index.html",
+      "pageUrl": "Game/RogueZombie",
       "repoUrl": ""
     }
   ],
@@ -45,8 +45,15 @@
       "title": "dd2 Wiki",
       "description": "dd2 관련 자료와 도감 문서입니다.",
       "screenshot": "",
-      "pageUrl": "Wiki/dd2/index.html",
+      "pageUrl": "Wiki/dd2/#/",
       "repoUrl": ""
+    },
+    {
+      "title": "김지원 개인 빛과 그림자 컬렉션",
+      "description": "김지원 관련 사진·영상 등의 콘텐츠",
+      "screenshot": "Wiki/stargallery_geewonii/review.png",
+      "pageUrl": "Wiki/stargallery_geewonii/index.html",
+      "repoUrl": "https://github.com/AneHek/stargallery"
     }
   ]
 }

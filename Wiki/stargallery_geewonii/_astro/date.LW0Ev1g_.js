@@ -1,0 +1,1 @@
+const o={zh:"zh-CN",en:"en-US",ko:"ko-KR"};function r(n,e){const t=typeof n=="string"?new Date(n):n;return new Intl.DateTimeFormat(o[e],{year:"numeric",month:e==="en"?"short":"long",day:"numeric"}).format(t)}export{r as f};
